@@ -1,7 +1,7 @@
 <div class="mx-auto max-w-3xl py-2 md:py-4">
   <p class="text-xs font-medium uppercase tracking-[0.2em] text-steam-primary">Legal</p>
   <h1 class="mt-3 text-3xl font-semibold text-white">Privacy Policy</h1>
-  <p class="mt-3 text-sm text-slate-400">Last updated: October 29, 2026</p>
+  <p class="mt-3 text-sm text-slate-400">Last updated: January 1, 2027</p>
 
   <article class="ss-panel mt-8 space-y-6 text-sm leading-relaxed text-slate-300 sm:p-8">
     <section id="overview">
@@ -19,8 +19,11 @@
       <h2 class="text-lg font-semibold text-white">2. The short version</h2>
       <ul class="mt-2 list-disc space-y-2 pl-5">
         <li>No accounts, no sign-in, no names, emails, or passwords.</li>
-        <li>No cookies, no advertising, no analytics or tracking scripts.</li>
-        <li>We do not sell or share personal information, and we do not use it for profiling.</li>
+        <li>No advertising. Optional PostHog analytics record page visits only.</li>
+        <li>
+          We do not sell personal information or share it for advertising. Limited page analytics
+          are sent to PostHog when enabled.
+        </li>
         <li>
           We handle the Steam identifier you search for, the public Steam data it returns, and
           standard technical data (like IP addresses) needed to run and protect the service.
@@ -53,6 +56,13 @@
           days.
         </li>
         <li>
+          <span class="font-medium text-slate-100">Analytics (when enabled).</span>
+          The site may use PostHog to count visits to app pages. It sends the page path without
+          query strings, a pseudonymous browser identifier, and basic browser/device details.
+          PostHog receives your IP address when your browser connects to its configured host. We do
+          not send Steam IDs, search terms, clicks, or session recordings to PostHog.
+        </li>
+        <li>
           <span class="font-medium text-slate-100">Data stored in your browser.</span>
           The app stores a small amount of data in your browser’s
           <code class="rounded bg-white/5 px-1 text-slate-200">localStorage</code>. See
@@ -66,8 +76,9 @@
       <p class="mt-2">
         We do not ask for or collect your real name, email address, phone number, postal address,
         date of birth, payment information, government identifiers, precise location, contacts, or
-        Steam password. We do not use cookies, advertising networks, social media pixels, or
-        third-party analytics. Fonts and icons are served from this site, not from third-party font
+        Steam password. We do not use advertising networks or social media pixels. When PostHog is
+        enabled, we use it only for page-visit analytics; we do not enable click autocapture or
+        session recording. Fonts and icons are served from this site, not from third-party font
         services. We do not use your information for automated decision-making that has legal or
         similarly significant effects on you.
       </p>
@@ -86,6 +97,9 @@
           To operate, secure, and maintain the service, including rate limiting, preventing abuse,
           and diagnosing errors.
         </li>
+        <li>
+          To understand aggregate page usage and improve the service, when PostHog is enabled.
+        </li>
         <li>To comply with legal obligations and enforce our Terms.</li>
       </ul>
       <p class="mt-2">We do not use information for advertising or sell it to anyone.</p>
@@ -97,9 +111,11 @@
         If the GDPR, UK GDPR, or Swiss data protection law applies to you, we rely on our
         <span class="font-medium text-slate-100">legitimate interests</span> (Article 6(1)(f)) in
         providing the dashboard you request, keeping it secure and reliable, and preventing abuse.
-        We have balanced these interests against your rights and limited processing to public Steam
-        data and the minimum technical data needed. Where we must keep or disclose information to
-        meet a legal requirement, we rely on
+        When PostHog is enabled, we also rely on legitimate interests in understanding aggregate
+        page usage, limited to page paths and pseudonymous browser identifiers. We have balanced
+        these interests against your rights and limited processing to public Steam data and the
+        minimum technical data needed. Where we must keep or disclose information to meet a legal
+        requirement, we rely on
         <span class="font-medium text-slate-100">legal obligation</span> (Article 6(1)(c)). You can
         object to processing based on legitimate interests at any time (see Your rights).
       </p>
@@ -109,9 +125,8 @@
       <h2 class="text-lg font-semibold text-white">7. Browser storage and cookies</h2>
       <p class="mt-2">
         Steam Stats does not set cookies. It uses
-        <code class="rounded bg-white/5 px-1 text-slate-200">localStorage</code> only for the
-        functionality you request. These items are strictly necessary for the features you use, stay
-        on your device, and are not used for tracking:
+        <code class="rounded bg-white/5 px-1 text-slate-200">localStorage</code> for the app
+        functionality you request and, if enabled, a pseudonymous analytics identifier:
       </p>
       <div class="mt-3 overflow-x-auto">
         <table class="w-full min-w-[32rem] border-collapse text-left">
@@ -146,6 +161,18 @@
               </td>
               <td class="py-2">Entries expire after 2 days.</td>
             </tr>
+            <tr class="border-t border-white/5 align-top">
+              <td class="py-2 pr-4">
+                <code class="rounded bg-white/5 px-1 text-slate-200"
+                  >ph_&lt;project_key&gt;_posthog</code
+                >
+              </td>
+              <td class="py-2 pr-4">
+                Stores a pseudonymous browser identifier for PostHog page-visit analytics, if
+                enabled.
+              </td>
+              <td class="py-2">Until you clear site data.</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -167,6 +194,10 @@
         <li>Owned games and playtime: about 1 hour.</li>
         <li>Resolved Steam identifiers (vanity name or URL to SteamID64): about 1 day.</li>
         <li>Public game store details: about 2 days.</li>
+        <li>
+          PostHog analytics events, when enabled: according to the configured PostHog project’s
+          retention settings.
+        </li>
         <li>
           <span class="font-medium text-slate-100">Server request logs: at most 9 days.</span>
           Logs are written to one file per day and deleted automatically once they are 9 days old.
@@ -201,6 +232,18 @@
           This instance may run on third-party hosting and use network, CDN, or security providers
           (such as Cloudflare) that process technical data like IP addresses on our behalf to
           deliver and protect the site.
+        </li>
+        <li>
+          <span class="font-medium text-slate-100">PostHog (when analytics is enabled).</span>
+          PostHog processes the page-visit data described above for the site operator. The
+          configured PostHog host determines where it is processed. See the
+          <a
+            class="ss-link underline-offset-2"
+            href="https://posthog.com/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+            >PostHog privacy policy <span class="sr-only">(opens in a new tab)</span></a
+          >.
         </li>
         <li>
           <span class="font-medium text-slate-100">Legal and safety.</span>
@@ -293,7 +336,7 @@
         </li>
         <li>
           <span class="font-medium text-slate-100">Internet or network activity:</span> request logs
-          and pages or endpoints requested.
+          and, when analytics is enabled, app page paths visited.
         </li>
         <li>
           <span class="font-medium text-slate-100">Public Steam profile information:</span>
@@ -305,9 +348,9 @@
         9. We do <span class="font-medium text-slate-100">not</span> sell or share personal
         information for cross-context behavioral advertising, have not done so in the past 12
         months, and have no actual knowledge of selling or sharing information of consumers under
-        16. We do not collect sensitive personal information. Because we do not sell or share, we
-        treat Global Privacy Control (GPC) and Do Not Track signals as already honored. Retention
-        periods are described in section 8.
+        16. We do not collect sensitive personal information. When PostHog is enabled, the app does
+        not initialize analytics if your browser signals Global Privacy Control (GPC) or Do Not
+        Track (DNT). Retention periods are described in section 8.
       </p>
     </section>
 

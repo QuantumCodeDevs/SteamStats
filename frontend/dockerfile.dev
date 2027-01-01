@@ -12,7 +12,9 @@ RUN npm ci
 
 COPY frontend frontend
 COPY scripts/docker-entrypoint.dev.sh scripts/docker-entrypoint.dev.sh
+COPY frontend/docker-entrypoint.dev.sh frontend/docker-entrypoint.dev.sh
 RUN chmod +x /app/scripts/docker-entrypoint.dev.sh
+RUN chmod +x /app/frontend/docker-entrypoint.dev.sh
 
 EXPOSE 4200
 

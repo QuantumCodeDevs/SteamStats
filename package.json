@@ -39,7 +39,7 @@
   },
   "overrides": {
     "typescript": "~6.0.3",
-    "js-yaml": "4.3.2",
+    "js-yaml": "4.3.3",
     "hono": "4.13.14",
     "qs": "6.17.1"
   }
