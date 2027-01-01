@@ -43,7 +43,7 @@ services:
       - /app/frontend/node_modules
     tmpfs:
       - /app/frontend/.angular:uid=1000,gid=1000,mode=0755,exec
-    entrypoint: ["/bin/sh", "/app/scripts/docker-entrypoint.dev.sh"]
+    entrypoint: ["/bin/sh", "/app/frontend/docker-entrypoint.dev.sh"]
     command:
       - npm
       - run
@@ -61,6 +61,8 @@ services:
     environment:
       CHOKIDAR_USEPOLLING: "true"
       NODE_OPTIONS: "--dns-result-order=ipv4first --no-network-family-autoselection"
+      POSTHOG_PROJECT_KEY: ${POSTHOG_PROJECT_KEY:-}
+      POSTHOG_HOST: ${POSTHOG_HOST:-https://us.i.posthog.com}
     depends_on:
       backend:
         condition: service_healthy

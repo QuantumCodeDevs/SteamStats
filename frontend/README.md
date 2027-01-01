@@ -19,6 +19,8 @@ UI: http://localhost:4200
 `ng serve` uses [`proxy.conf.dev.json`](proxy.conf.dev.json) so `/api` goes to `http://localhost:3000`.
 
 Docker Compose (dev) uses [`proxy.conf.js`](proxy.conf.js) (`http://backend:3000`) and `--host 0.0.0.0`.
+PostHog analytics are disabled unless `POSTHOG_PROJECT_KEY` is set in the root `.env`; Docker
+injects that public project key and `POSTHOG_HOST` into Angular at runtime.
 
 ---
 
