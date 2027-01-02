@@ -37,7 +37,7 @@ More detail: [backend/README.md](backend/README.md) · [frontend/README.md](fron
 ## Setup
 
 ```bash
-git clone https://github.com/slurrps-mcgee/SteamStats.git
+git clone https://github.com/QuantumCodeDevs/SteamStats.git
 cd SteamStats
 cp .env.example .env
 ```

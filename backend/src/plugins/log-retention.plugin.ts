@@ -22,7 +22,11 @@ const logRetentionPlugin: FastifyPluginAsync = async (fastify) => {
   };
 
   await prune();
-  const timer = setInterval(() => void prune(), PRUNE_INTERVAL_MS);
+  const timer = setInterval(() => {
+    void prune().catch((error: unknown) => {
+      fastify.log.error({ err: error }, 'Failed to prune expired log files');
+    });
+  }, PRUNE_INTERVAL_MS);
   timer.unref();
 
   fastify.addHook('onClose', async () => {

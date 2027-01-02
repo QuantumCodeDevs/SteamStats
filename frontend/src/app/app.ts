@@ -3,6 +3,7 @@ import {
   Component,
   OnDestroy,
   ViewChild,
+  afterNextRender,
   computed,
   inject,
   signal,
@@ -11,6 +12,7 @@ import {
 import { MediaMatcher } from '@angular/cdk/layout';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatSidenav, MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
@@ -18,6 +20,8 @@ import { MatListModule } from '@angular/material/list';
 import { MatButtonModule } from '@angular/material/button';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { Footer } from './components/footer/footer';
+import { AnalyticsConsentDialog } from './components/analytics-consent-dialog/analytics-consent-dialog';
+import { PosthogService } from './services/posthog.service';
 
 interface NavItem {
   label: string;
@@ -61,6 +65,7 @@ const NAV_ITEMS: NavItem[] = [
     RouterLinkActive,
 
     MatSidenavModule,
+    MatDialogModule,
     MatToolbarModule,
     MatIconModule,
     MatListModule,
@@ -77,6 +82,8 @@ export class App implements OnDestroy {
   protected sidenav!: MatSidenav;
 
   private readonly media = inject(MediaMatcher);
+  private readonly dialog = inject(MatDialog);
+  private readonly analytics = inject(PosthogService);
 
   private readonly mobileQuery = this.media.matchMedia('(max-width: 768px)');
 
@@ -115,6 +122,14 @@ export class App implements OnDestroy {
 
   constructor() {
     this.mobileQuery.addEventListener('change', this.mobileListener);
+    afterNextRender(() => {
+      if (this.analytics.shouldPromptForConsent()) {
+        this.dialog.open(AnalyticsConsentDialog, {
+          width: '32rem',
+          maxWidth: 'calc(100vw - 2rem)',
+        });
+      }
+    });
   }
 
   toggleNav(): void {

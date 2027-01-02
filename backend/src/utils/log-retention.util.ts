@@ -13,6 +13,10 @@ const DAY_MS = 1000 * 60 * 60 * 24;
  */
 export const LOG_FILE_MAX_AGE_MS = (LOG_RETENTION_DAYS - 1) * DAY_MS;
 
+function isNotFoundError(error: unknown): boolean {
+  return error instanceof Error && 'code' in error && error.code === 'ENOENT';
+}
+
 /** Deletes `.log` files in `dir` last modified more than `maxAgeMs` ago. Returns deleted names. */
 export async function pruneOldLogs(
   dir: string,
@@ -22,8 +26,11 @@ export async function pruneOldLogs(
   let names: string[];
   try {
     names = await fs.readdir(dir);
-  } catch {
-    return [];
+  } catch (error) {
+    if (isNotFoundError(error)) {
+      return [];
+    }
+    throw error;
   }
 
   const deleted: string[] = [];
@@ -33,14 +40,25 @@ export async function pruneOldLogs(
     }
 
     const filePath = path.join(dir, name);
+    let stats: Awaited<ReturnType<typeof fs.stat>>;
     try {
-      const stats = await fs.stat(filePath);
-      if (stats.isFile() && now - stats.mtimeMs > maxAgeMs) {
+      stats = await fs.stat(filePath);
+    } catch (error) {
+      if (isNotFoundError(error)) {
+        continue;
+      }
+      throw error;
+    }
+
+    if (stats.isFile() && now - stats.mtimeMs > maxAgeMs) {
+      try {
         await fs.unlink(filePath);
         deleted.push(name);
+      } catch (error) {
+        if (!isNotFoundError(error)) {
+          throw error;
+        }
       }
-    } catch {
-      // File vanished or is unreadable; the next pass will retry.
     }
   }
 
