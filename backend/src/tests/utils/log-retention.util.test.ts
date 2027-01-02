@@ -44,4 +44,11 @@ describe('pruneOldLogs', () => {
   it('returns an empty list when the directory does not exist', async () => {
     expect(await pruneOldLogs(path.join(dir, 'missing'))).toEqual([]);
   });
+
+  it('surfaces errors other than a missing directory', async () => {
+    const filePath = path.join(dir, 'not-a-directory');
+    await fs.writeFile(filePath, 'x');
+
+    await expect(pruneOldLogs(filePath)).rejects.toMatchObject({ code: 'ENOTDIR' });
+  });
 });

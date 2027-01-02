@@ -39,7 +39,7 @@ export const routes: Routes = [
     path: 'settings',
     title: 'Settings',
     data: {
-      description: 'Clear the active Steam profile session stored in this browser.',
+      description: 'Manage cookieless analytics preferences and clear the active Steam profile.',
     },
     loadComponent: () => import('./pages/settings/settings').then((m) => m.Settings),
   },

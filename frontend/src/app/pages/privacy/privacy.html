@@ -7,26 +7,32 @@
     <section id="overview">
       <h2 class="text-lg font-semibold text-white">1. Overview</h2>
       <p class="mt-2">
-        Steam Stats (“we”, “us”, or “our”) is an open-source Steam companion dashboard for exploring
-        public Steam profile and library data. This Privacy Policy explains what information is
-        handled when you use this Steam Stats instance, why, how long it is kept, and the choices
-        and rights you have. The operator of this instance is the party responsible for (the
-        “controller” of) the information described here.
+        Steam Stats is an open-source Steam companion dashboard for exploring public Steam profile
+        and library data. This instance is operated by QuantumCodeDevs (“we”, “us”, or “our”).
+        QuantumCodeDevs is responsible for (the “controller” of) the information described here.
+        This policy explains what information is handled, why, how long it is kept, and the choices
+        and rights you have. Self-hosted instances have separate operators; see below.
       </p>
     </section>
 
     <section id="summary">
       <h2 class="text-lg font-semibold text-white">2. The short version</h2>
       <ul class="mt-2 list-disc space-y-2 pl-5">
-        <li>No accounts, no sign-in, no names, emails, or passwords.</li>
-        <li>No advertising. Optional PostHog analytics record page visits only.</li>
+        <li>No accounts or sign-in are required, and we never ask for a Steam password.</li>
+        <li>
+          No advertising. Optional PostHog analytics count page visits only, with your choice.
+        </li>
         <li>
           We do not sell personal information or share it for advertising. Limited page analytics
-          are sent to PostHog when enabled.
+          are sent to PostHog only if you enable them.
         </li>
         <li>
           We handle the Steam identifier you search for, the public Steam data it returns, and
           standard technical data (like IP addresses) needed to run and protect the service.
+        </li>
+        <li>
+          If you contact us by email, Google (Gmail) receives your email address and the message
+          contents you choose to send.
         </li>
         <li>Steam Stats is not directed to children under 13.</li>
       </ul>
@@ -43,24 +49,32 @@
         <li>
           <span class="font-medium text-slate-100">Public Steam profile and library data.</span>
           Information Steam makes available for a profile under that profile’s Steam privacy
-          settings, such as persona name, avatar, profile URL, owned games, playtime, and recently
-          played games, along with public game store details. This is fetched from the Steam Web API
-          and Steam Store by our backend and displayed in the app.
+          settings, such as SteamID64, persona name (which may be a real name), avatar, profile URL,
+          profile visibility/status, owned games, playtime, and recently played games, along with
+          public game store details. This is fetched from the Steam Web API and Steam Store by our
+          backend and displayed in the app.
         </li>
         <li>
           <span class="font-medium text-slate-100">Technical and log data.</span>
           Like most websites, our servers automatically receive your IP address and basic browser
           information with each request. The backend logs your IP address, the date and time, the
           API address requested (which can include a SteamID64), and the response status. This is
-          used for security, rate limiting, and troubleshooting, and is deleted after at most 9
-          days.
+          used for security, rate limiting, and troubleshooting. See the retention section below for
+          the log-pruning schedule and its limitations.
         </li>
         <li>
           <span class="font-medium text-slate-100">Analytics (when enabled).</span>
-          The site may use PostHog to count visits to app pages. It sends the page path without
-          query strings, a pseudonymous browser identifier, and basic browser/device details.
-          PostHog receives your IP address when your browser connects to its configured host. We do
-          not send Steam IDs, search terms, clicks, or session recordings to PostHog.
+          Only if you enable them in the first-visit prompt or Settings, PostHog counts visits to
+          app pages. It receives the page path without query strings, basic browser/device details,
+          and your IP address when your browser connects to its configured host. The current public
+          instance uses PostHog Cloud’s U.S. host; PostHog uses a privacy-preserving server-side
+          hash for audience measurement. Steam IDs, search terms, clicks, and session recordings are
+          not sent.
+        </li>
+        <li>
+          <span class="font-medium text-slate-100">Support correspondence.</span>
+          If you email us, we receive your email address and whatever information you include. Our
+          contact mailbox is provided by Google Gmail.
         </li>
         <li>
           <span class="font-medium text-slate-100">Data stored in your browser.</span>
@@ -74,11 +88,14 @@
     <section id="not-collected">
       <h2 class="text-lg font-semibold text-white">4. What we do not collect</h2>
       <p class="mt-2">
-        We do not ask for or collect your real name, email address, phone number, postal address,
-        date of birth, payment information, government identifiers, precise location, contacts, or
-        Steam password. We do not use advertising networks or social media pixels. When PostHog is
-        enabled, we use it only for page-visit analytics; we do not enable click autocapture or
-        session recording. Fonts and icons are served from this site, not from third-party font
+        We do not require your legal name, email address, phone number, postal address, date of
+        birth, payment information, government identifiers, precise location, contacts, or Steam
+        password to use the app. A public Steam persona name may reveal a real name, and if you
+        contact us by email we receive your email address and message. Do not email Steam passwords,
+        API keys, or information that is not needed for your request. We do not use advertising
+        networks or social media pixels. When enabled, PostHog is limited to page-visit analytics:
+        click autocapture and session recording are disabled, and analytics identifiers are not
+        stored in your browser. Fonts and icons are served from this site, not from third-party font
         services. We do not use your information for automated decision-making that has legal or
         similarly significant effects on you.
       </p>
@@ -110,14 +127,15 @@
       <p class="mt-2">
         If the GDPR, UK GDPR, or Swiss data protection law applies to you, we rely on our
         <span class="font-medium text-slate-100">legitimate interests</span> (Article 6(1)(f)) in
-        providing the dashboard you request, keeping it secure and reliable, and preventing abuse.
-        When PostHog is enabled, we also rely on legitimate interests in understanding aggregate
-        page usage, limited to page paths and pseudonymous browser identifiers. We have balanced
-        these interests against your rights and limited processing to public Steam data and the
-        minimum technical data needed. Where we must keep or disclose information to meet a legal
-        requirement, we rely on
-        <span class="font-medium text-slate-100">legal obligation</span> (Article 6(1)(c)). You can
-        object to processing based on legitimate interests at any time (see Your rights).
+        providing the dashboard requested by a visitor, displaying the public profile information
+        returned by Steam, and keeping the service secure and reliable. You can object to this
+        processing at any time (see Your rights). Optional PostHog analytics are processed only
+        after you choose “Allow analytics”; the legal basis is your
+        <span class="font-medium text-slate-100">consent</span> (Article 6(1)(a)), which you can
+        withdraw at any time in Settings. Withdrawal stops future events from this app, but cannot
+        recall events already sent to PostHog. Where we must keep or disclose information to meet a
+        legal requirement, we rely on
+        <span class="font-medium text-slate-100">legal obligation</span> (Article 6(1)(c)).
       </p>
     </section>
 
@@ -126,7 +144,8 @@
       <p class="mt-2">
         Steam Stats does not set cookies. It uses
         <code class="rounded bg-white/5 px-1 text-slate-200">localStorage</code> for the app
-        functionality you request and, if enabled, a pseudonymous analytics identifier:
+        functionality you request and to remember your analytics choice. PostHog runs in cookieless
+        mode and does not store analytics identifiers in cookies or browser storage.
       </p>
       <div class="mt-3 overflow-x-auto">
         <table class="w-full min-w-[32rem] border-collapse text-left">
@@ -152,7 +171,7 @@
               <td class="py-2 pr-4">Caches public store details for up to 50 games.</td>
               <td class="py-2">Entries expire after 2 days.</td>
             </tr>
-            <tr class="align-top">
+            <tr class="border-b border-white/5 align-top">
               <td class="py-2 pr-4">
                 <code class="rounded bg-white/5 px-1 text-slate-200">steamstats.catalogHints</code>
               </td>
@@ -161,24 +180,25 @@
               </td>
               <td class="py-2">Entries expire after 2 days.</td>
             </tr>
-            <tr class="border-t border-white/5 align-top">
+            <tr class="align-top">
               <td class="py-2 pr-4">
                 <code class="rounded bg-white/5 px-1 text-slate-200"
-                  >ph_&lt;project_key&gt;_posthog</code
+                  >steamstats.analyticsConsent</code
                 >
               </td>
               <td class="py-2 pr-4">
-                Stores a pseudonymous browser identifier for PostHog page-visit analytics, if
-                enabled.
+                Remembers whether you enabled, declined, or deferred optional PostHog page-visit
+                analytics.
               </td>
-              <td class="py-2">Until you clear site data.</td>
+              <td class="py-2">Until you change the choice or clear site data.</td>
             </tr>
           </tbody>
         </table>
       </div>
       <p class="mt-3">
-        You can remove all of this at any time by clearing site data for this website in your
-        browser. Clearing the active profile in Settings removes the stored SteamID64.
+        Clearing site data removes these browser entries only. It does not delete server-side caches
+        or logs, information already sent to Steam or PostHog, or messages already delivered to our
+        email provider. Clearing the active profile in Settings removes the stored SteamID64.
       </p>
     </section>
 
@@ -196,13 +216,18 @@
         <li>Public game store details: about 2 days.</li>
         <li>
           PostHog analytics events, when enabled: according to the configured PostHog project’s
-          retention settings.
+          retention settings, which the site operator should verify and keep current.
         </li>
         <li>
-          <span class="font-medium text-slate-100">Server request logs: at most 9 days.</span>
-          Logs are written to one file per day and deleted automatically once they are 9 days old.
-          The only exception is if specific entries are needed to investigate abuse or meet a legal
-          obligation; then we keep only those entries, and only for as long as necessary.
+          <span class="font-medium text-slate-100">Server request logs: up to 9 days.</span>
+          Logs are written to daily files and automatically pruned at least hourly. Pruning failures
+          are logged for investigation; retention may exceed 9 days if service or storage failures
+          prevent deletion. Self-hosted deployments may use different log storage and retention
+          settings.
+        </li>
+        <li>
+          <span class="font-medium text-slate-100">Support correspondence:</span> only as long as
+          needed to respond, maintain necessary records, or meet legal obligations, then deleted.
         </li>
       </ul>
       <p class="mt-2">
@@ -235,8 +260,9 @@
         </li>
         <li>
           <span class="font-medium text-slate-100">PostHog (when analytics is enabled).</span>
-          PostHog processes the page-visit data described above for the site operator. The
-          configured PostHog host determines where it is processed. See the
+          If you enable analytics, PostHog processes the page-visit data described above for the
+          site operator. The public instance currently uses PostHog Cloud’s U.S. host; self-hosted
+          or custom-configured instances may use a different host and location. See the
           <a
             class="ss-link underline-offset-2"
             href="https://posthog.com/privacy"
@@ -244,6 +270,12 @@
             rel="noopener noreferrer"
             >PostHog privacy policy <span class="sr-only">(opens in a new tab)</span></a
           >.
+        </li>
+        <li>
+          <span class="font-medium text-slate-100">Email (when you contact us).</span>
+          Messages sent to our Gmail contact address are processed and stored by Google to deliver
+          and manage correspondence. Google’s own terms and privacy disclosures apply to its
+          services.
         </li>
         <li>
           <span class="font-medium text-slate-100">Legal and safety.</span>
@@ -270,7 +302,7 @@
         profile, and we do not combine it with other sources. If you do not want your information
         shown, set your Steam profile or game details to private in Steam’s privacy settings. Once
         you do, Steam stops returning that data and our cached copy expires on the schedule above.
-        You can also contact us to ask for cached data about your SteamID64 to be removed sooner.
+        You can also contact us to request removal of cached data about your SteamID64.
       </p>
     </section>
 
@@ -313,12 +345,13 @@
       </ul>
       <p class="mt-2">
         Because we have no accounts, we usually cannot link logs to a specific person. To help us
-        find your information, include the SteamID64 or profile you are asking about and, if
-        relevant, the approximate date, time, and IP address of your visit. We may need to verify
-        that a request is genuine (for example, that you control the Steam profile in question)
-        before acting on it, and you may use an authorized agent where the law allows. We aim to
-        respond within one month, or sooner where required by law. Most of your data can also be
-        removed directly by clearing site data in your browser.
+        find information, include the SteamID64 or profile you are asking about and, if relevant,
+        the approximate date and time of your visit. Do not send your Steam password or API key. We
+        may need to verify that a request is genuine (for example, that you control the Steam
+        profile in question) before acting on it, and you may use an authorized agent where the law
+        allows. We aim to respond within one month, or sooner where required by law. Clearing
+        browser site data removes browser storage only; it does not delete server- or provider-held
+        information.
       </p>
     </section>
 
@@ -332,7 +365,11 @@
       <ul class="mt-2 list-disc space-y-2 pl-5">
         <li>
           <span class="font-medium text-slate-100">Identifiers:</span> IP address, SteamID64, Steam
-          vanity name or profile URL.
+          vanity name or profile URL, and email address if you contact us.
+        </li>
+        <li>
+          <span class="font-medium text-slate-100">Customer records:</span> information you include
+          in support correspondence.
         </li>
         <li>
           <span class="font-medium text-slate-100">Internet or network activity:</span> request logs
@@ -340,7 +377,7 @@
         </li>
         <li>
           <span class="font-medium text-slate-100">Public Steam profile information:</span>
-          persona name, avatar, game library, and playtime.
+          persona name, avatar, profile URL, game library, and playtime.
         </li>
       </ul>
       <p class="mt-2">
@@ -348,19 +385,21 @@
         9. We do <span class="font-medium text-slate-100">not</span> sell or share personal
         information for cross-context behavioral advertising, have not done so in the past 12
         months, and have no actual knowledge of selling or sharing information of consumers under
-        16. We do not collect sensitive personal information. When PostHog is enabled, the app does
-        not initialize analytics if your browser signals Global Privacy Control (GPC) or Do Not
-        Track (DNT). Retention periods are described in section 8.
+        16. We do not collect sensitive personal information. The app does not initialize PostHog if
+        your browser signals Global Privacy Control (GPC) or Do Not Track (DNT), even if analytics
+        were previously enabled. Retention periods are described in section 8.
       </p>
     </section>
 
     <section id="transfers">
       <h2 class="text-lg font-semibold text-white">14. International transfers</h2>
       <p class="mt-2">
-        Steam Stats and its providers, including Valve, may process information in the United States
-        and other countries whose data protection laws may differ from yours. Where required, we
-        rely on appropriate safeguards, such as the providers’ standard contractual clauses or
-        adequacy frameworks, for transfers out of the EEA, UK, or Switzerland.
+        The public instance’s PostHog Cloud host is in the United States. Valve/Steam, our hosting
+        and network providers, and Google Gmail may also process information in the countries where
+        their services operate. These locations may have data protection laws different from yours.
+        Where a transfer mechanism is legally required, we must use an applicable safeguard, such as
+        an adequacy decision or standard contractual clauses. The applicable providers’ privacy
+        disclosures explain their own processing and transfer arrangements.
       </p>
     </section>
 
@@ -406,7 +445,7 @@
         >. General questions can also be raised in the
         <a
           class="ss-link underline-offset-2"
-          href="https://github.com/slurrps-mcgee/SteamStats"
+          href="https://github.com/QuantumCodeDevs/SteamStats"
           target="_blank"
           rel="noopener noreferrer"
           >Steam Stats GitHub repository <span class="sr-only">(opens in a new tab)</span></a

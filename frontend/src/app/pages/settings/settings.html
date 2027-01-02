@@ -16,6 +16,41 @@
     }
   </div>
 
+  <div class="ss-panel">
+    <h2 class="mb-2 text-lg font-semibold text-white">Privacy</h2>
+    <p class="mb-4 text-sm text-slate-400">
+      Optional PostHog analytics use cookieless mode and are limited to page visits. Your choice is
+      saved in this browser.
+    </p>
+    @if (!analytics.analyticsConfigured) {
+      <p class="text-sm text-slate-400">Analytics are not configured for this site.</p>
+    } @else if (analytics.analyticsBlockedByPrivacySignal) {
+      <p class="text-sm text-slate-400">
+        Analytics are disabled because your browser sends a Do Not Track or Global Privacy Control
+        signal.
+      </p>
+    } @else if (analytics.analyticsEnabled()) {
+      <p class="mb-4 text-sm text-emerald-300">Cookieless analytics are enabled.</p>
+      <button mat-stroked-button type="button" (click)="setAnalyticsConsent(false)">
+        Disable analytics
+      </button>
+    } @else {
+      <p class="mb-4 text-sm text-slate-400">
+        Analytics are
+        {{
+          analytics.analyticsConsent() === 'denied'
+            ? 'disabled'
+            : analytics.analyticsConsent() === 'deferred'
+              ? 'not enabled'
+              : 'off'
+        }}.
+      </p>
+      <button mat-stroked-button type="button" (click)="setAnalyticsConsent(true)">
+        Enable cookieless analytics
+      </button>
+    }
+  </div>
+
   <div class="ss-panel-muted p-6 text-left text-sm">
     Steam login, favorites, wishlist, and friends settings are coming in a future update.
   </div>

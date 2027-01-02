@@ -1,0 +1,18 @@
+<h2 mat-dialog-title class="text-xl font-semibold text-white">Help improve Steam Stats?</h2>
+<mat-dialog-content class="space-y-3 text-sm text-slate-300">
+  <p>
+    You can choose whether to send optional, cookieless page-visit analytics to PostHog. When
+    enabled, PostHog receives page paths and basic technical details, including your IP address.
+    Steam IDs, search terms, and session recordings are not sent.
+  </p>
+  <p>
+    PostHog does not store analytics identifiers in your browser. Your choice is saved in this
+    browser and can be changed any time in Settings.
+  </p>
+  <a class="ss-link" routerLink="/privacy" (click)="deferConsent()">Read the Privacy Policy</a>
+</mat-dialog-content>
+<mat-dialog-actions align="end" class="flex-wrap gap-2">
+  <button mat-button type="button" (click)="deferConsent()">Not now</button>
+  <button mat-button type="button" (click)="declineAnalytics()">Decline</button>
+  <button mat-flat-button type="button" (click)="allowAnalytics()">Allow analytics</button>
+</mat-dialog-actions>

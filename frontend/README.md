@@ -20,7 +20,10 @@ UI: http://localhost:4200
 
 Docker Compose (dev) uses [`proxy.conf.js`](proxy.conf.js) (`http://backend:3000`) and `--host 0.0.0.0`.
 PostHog analytics are disabled unless `POSTHOG_PROJECT_KEY` is set in the root `.env`; Docker
-injects that public project key and `POSTHOG_HOST` into Angular at runtime.
+injects that public project key and `POSTHOG_HOST` into Angular at runtime. Enable cookieless
+tracking in the PostHog project’s **Settings → Project → Web analytics**. The app asks users before
+starting analytics, supports disabling it in Settings, and does not initialize PostHog when the
+browser sends Do Not Track or Global Privacy Control.
 
 ---
 
@@ -65,7 +68,7 @@ Shared surfaces: `ss-panel`, `ss-panel-muted`, `ss-panel-error`, `ss-link` in `s
 | `/library`           | Filterable owned games           |
 | `/random`            | Random owned game                |
 | `/statistics`        | Playtime distribution            |
-| `/settings`          | Clear session                    |
+| `/settings`          | Analytics preference + clear session |
 | `/game-details/:id`  | Store details for one app        |
 | `/privacy`, `/terms` | Legal                            |
 
